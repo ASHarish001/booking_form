@@ -11,7 +11,7 @@ class JobCardAdmin(admin.ModelAdmin):
         'phone',
         'whatsapp_link',
         'ac_type',
-        'preferred_date',
+        'number_of_ac_units',
         'status',
         'created_at',
     )
@@ -26,9 +26,9 @@ class JobCardAdmin(admin.ModelAdmin):
         ('AC repair', {
             'fields': (
                 'ac_type',
+                'number_of_ac_units',
                 'brand',
                 'issue_description',
-                'preferred_date',
                 'status',
                 'created_at',
             ),

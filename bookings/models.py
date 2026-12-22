@@ -1,3 +1,4 @@
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
@@ -5,7 +6,6 @@ class JobCard(models.Model):
     class ACType(models.TextChoices):
         SPLIT = 'split', 'Split AC'
         WINDOW = 'window', 'Window AC'
-        CENTRAL = 'central', 'Central AC'
         OTHER = 'other', 'Other'
 
     class Status(models.TextChoices):
@@ -20,8 +20,13 @@ class JobCard(models.Model):
     email = models.EmailField(blank=True)
     service_address = models.TextField()
     ac_type = models.CharField(max_length=20, choices=ACType.choices)
+    number_of_ac_units = models.PositiveIntegerField(
+        'Number of AC units',
+        default=1,
+        validators=[MinValueValidator(1)],
+    )
     brand = models.CharField(max_length=80, blank=True)
-    issue_description = models.TextField()
+    issue_description = models.TextField(blank=True)
     preferred_date = models.DateField(blank=True, null=True)
     status = models.CharField(
         max_length=20,

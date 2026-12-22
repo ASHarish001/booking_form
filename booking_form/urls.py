@@ -21,5 +21,4 @@ from bookings import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.booking_form, name='booking_form'),
-    path('booking-submitted/', views.booking_submitted, name='booking_submitted'),
 ]
